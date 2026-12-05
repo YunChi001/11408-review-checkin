@@ -1,5 +1,5 @@
 /* ============================================================
-   11408 复习打卡 —— 深蓝水波纹 · 磨砂玻璃风格
+   11408 复习打卡 —— 极光雪原 · 磨砂玻璃风格
    仅重写视觉（背景 / 玻璃 / 阴影 / 边框 / 文字颜色），
    不改任何类名、ID、文案、布局结构与功能逻辑。
    光源统一来自顶部：所有玻璃顶边最亮。
@@ -12,16 +12,11 @@
   --ink-faint: rgba(255, 255, 255, 0.6);
   --line: rgba(255, 255, 255, 0.14);
 
-  /* 玻璃体 + 发丝边缘光（熔进玻璃，细、弱） */
-  --glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.19));
-  --glass-border: 1px solid rgba(255, 255, 255, 0.18);
-  --glass-blur: blur(18px) saturate(160%);
-  --glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    inset 1px 0 0 rgba(255, 255, 255, 0.22),
-    inset -1px 0 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.09),
-    0 12px 30px rgba(18, 24, 46, 0.14);
+  /* 玻璃体 + 边光（面板参数：模糊 5px / 饱和 195% / 透光 15% / 边光 100% / 边线 0.75px / 折射 80%） */
+  --glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.13));
+  --glass-border: 0.75px solid rgba(255, 255, 255, 0.40);
+  --glass-blur: blur(5px) saturate(195%);
+  --glass-shadow: inset 0 0 0 0.75px rgba(255, 255, 255, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.58), inset 0 -1px 0 rgba(255, 255, 255, 0.16), 0 12px 30px rgba(18, 24, 46, 0.14);
 
   --radius: 26px;
   --radius-sm: 14px;
@@ -33,29 +28,21 @@
   --c-cs408: #34c3b5;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; } /* 折射层（80%）：SVG 滤镜只作用于玻璃体 ::after 层，不碰内容层；滤镜定义见 index.html 内联 SVG #glass-refraction（feTurbulence + feDisplacementMap，scale 4）。 .hero 的 ::before/::after 已作光斑，折射层不重复加在其上。 */ .card, .modal-card { position: relative; } .card::after, .subject-card::after, .modal-card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass-bg); filter: url(#glass-refraction); pointer-events: none; }
 
 html { -webkit-text-size-adjust: 100%; }
 
-/* ===================== 深蓝水波纹全屏背景 ===================== */
+/* ===================== 极光雪原实拍全屏背景 ===================== */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--ink);
   color-scheme: dark;
-  /* 顶部较亮深蓝光晕 → 向下渐深至 #0a2450 / #071a3d；
-     叠加径向涟漪光斑 + 两层 repeating-radial-gradient 细密水波纹 */
+  /* 极光雪原实拍图（wallpaper-aurora.webp）全屏固定铺满；
+     玻璃卡片浮于其上，光源仍统一来自顶部。 */
   background-color: #0a2450;
-  background-image:
-    radial-gradient(1200px 720px at 50% -8%, rgba(140, 200, 255, 0.45) 0%, rgba(47, 127, 208, 0.20) 38%, transparent 66%),
-    radial-gradient(900px 620px at 10% 6%, rgba(64, 150, 240, 0.34) 0%, transparent 55%),
-    radial-gradient(820px 600px at 90% 10%, rgba(96, 176, 255, 0.30) 0%, transparent 55%),
-    radial-gradient(1000px 820px at 50% 46%, rgba(41, 110, 190, 0.22) 0%, transparent 62%),
-    radial-gradient(700px 520px at 22% 78%, rgba(30, 90, 170, 0.20) 0%, transparent 60%),
-    repeating-radial-gradient(circle at 50% 6%, rgba(255, 255, 255, 0.045) 0, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 22px),
-    repeating-radial-gradient(circle at 50% 6%, rgba(150, 205, 255, 0.055) 0, rgba(150, 205, 255, 0.055) 2px, transparent 2px, transparent 46px),
-    repeating-radial-gradient(circle at 50% 6%, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 96px),
-    linear-gradient(180deg, #2a72c8 0%, #1a5fb4 16%, #123f86 46%, #0a2450 78%, #071a3d 100%);
+  background-image: url("wallpaper-aurora.webp"); background-position: center;
+    
   background-attachment: fixed;
   background-repeat: no-repeat;
   background-size: cover;
@@ -171,7 +158,7 @@ body {
 
 /* ===================== 通用玻璃卡片 ===================== */
 .card {
-  background: var(--glass-bg);
+  /* 玻璃体背景见 ::after 折射层 */
   border-radius: var(--radius);
   border: var(--glass-border);
   box-shadow: var(--glass-shadow);
@@ -301,7 +288,7 @@ body {
   gap: 14px;
 }
 .subject-card {
-  background: var(--glass-bg);
+  /* 玻璃体背景见 ::after 折射层 */
   border-radius: var(--radius);
   border: var(--glass-border);
   box-shadow: var(--glass-shadow);
@@ -494,7 +481,7 @@ body {
 .modal-mask[hidden] { display: none; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .modal-card {
-  background: var(--glass-bg);
+  /* 玻璃体背景见 ::after 折射层 */
   border-radius: var(--radius);
   border: var(--glass-border);
   padding: 24px 24px 20px;
