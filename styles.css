@@ -1,24 +1,32 @@
 /* ============================================================
-   11408 复习打卡 —— 简洁清新风格
-   主色：薄荷绿 / 青绿 (#3fb6a8, #4ecdc4)
+   11408 复习打卡 —— 深蓝水波纹 · 磨砂玻璃风格
+   仅重写视觉（背景 / 玻璃 / 阴影 / 边框 / 文字颜色），
+   不改任何类名、ID、文案、布局结构与功能逻辑。
+   光源统一来自顶部：所有玻璃顶边最亮。
    ============================================================ */
 
 :root {
-  --bg: #eef4f6;
-  --bg-2: #f7fbfb;
-  --card: #ffffff;
-  --ink: #26343a;
-  --ink-soft: #6b7c84;
-  --ink-faint: #9aa9af;
-  --line: #e6eef0;
-  --primary: #3fb6a8;
-  --primary-deep: #2f9d90;
-  --primary-soft: #e5f6f3;
-  --shadow: 0 10px 30px -12px rgba(47, 120, 114, 0.22);
-  --shadow-sm: 0 6px 18px -10px rgba(47, 120, 114, 0.25);
-  --radius: 22px;
+  /* 文字层级（深色玻璃上的白字，保证对比度） */
+  --ink: #ffffff;
+  --ink-soft: rgba(255, 255, 255, 0.78);
+  --ink-faint: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.14);
+
+  /* 玻璃体 + 发丝边缘光（熔进玻璃，细、弱） */
+  --glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.19));
+  --glass-border: 1px solid rgba(255, 255, 255, 0.18);
+  --glass-blur: blur(18px) saturate(160%);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset -1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.09),
+    0 12px 30px rgba(18, 24, 46, 0.14);
+
+  --radius: 26px;
   --radius-sm: 14px;
 
+  /* 各科目原有彩色（进度条填充 / 打卡点沿用） */
   --c-math: #4e8cff;
   --c-english: #ff9f68;
   --c-politics: #ff6b8a;
@@ -29,13 +37,28 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* ===================== 深蓝水波纹全屏背景 ===================== */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--ink);
-  background: radial-gradient(1200px 600px at 100% -10%, #dff3ef 0%, transparent 55%),
-    radial-gradient(1000px 520px at -10% 0%, #e6f0ff 0%, transparent 50%),
-    var(--bg);
+  color-scheme: dark;
+  /* 顶部较亮深蓝光晕 → 向下渐深至 #0a2450 / #071a3d；
+     叠加径向涟漪光斑 + 两层 repeating-radial-gradient 细密水波纹 */
+  background-color: #0a2450;
+  background-image:
+    radial-gradient(1200px 720px at 50% -8%, rgba(140, 200, 255, 0.45) 0%, rgba(47, 127, 208, 0.20) 38%, transparent 66%),
+    radial-gradient(900px 620px at 10% 6%, rgba(64, 150, 240, 0.34) 0%, transparent 55%),
+    radial-gradient(820px 600px at 90% 10%, rgba(96, 176, 255, 0.30) 0%, transparent 55%),
+    radial-gradient(1000px 820px at 50% 46%, rgba(41, 110, 190, 0.22) 0%, transparent 62%),
+    radial-gradient(700px 520px at 22% 78%, rgba(30, 90, 170, 0.20) 0%, transparent 60%),
+    repeating-radial-gradient(circle at 50% 6%, rgba(255, 255, 255, 0.045) 0, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 22px),
+    repeating-radial-gradient(circle at 50% 6%, rgba(150, 205, 255, 0.055) 0, rgba(150, 205, 255, 0.055) 2px, transparent 2px, transparent 46px),
+    repeating-radial-gradient(circle at 50% 6%, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 96px),
+    linear-gradient(180deg, #2a72c8 0%, #1a5fb4 16%, #123f86 46%, #0a2450 78%, #071a3d 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
   min-height: 100vh;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -47,13 +70,16 @@ body {
   padding: 28px 20px 56px;
 }
 
-/* ===================== 顶部 Hero ===================== */
+/* ===================== 顶部 Hero（玻璃面板） ===================== */
 .hero {
-  background: linear-gradient(135deg, #4ecdc4 0%, #3fb6a8 45%, #37a99e 100%);
-  border-radius: 28px;
+  background: var(--glass-bg);
+  border-radius: var(--radius);
+  border: var(--glass-border);
   padding: 26px 28px 30px;
   color: #fff;
-  box-shadow: 0 18px 40px -16px rgba(47, 157, 144, 0.55);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   position: relative;
   overflow: hidden;
 }
@@ -62,7 +88,7 @@ body {
   position: absolute;
   width: 260px; height: 260px;
   right: -70px; top: -110px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 50%;
 }
 .hero::after {
@@ -70,7 +96,7 @@ body {
   position: absolute;
   width: 160px; height: 160px;
   right: 60px; bottom: -110px;
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.07);
   border-radius: 50%;
 }
 .hero-top {
@@ -84,14 +110,14 @@ body {
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand-dot {
   width: 12px; height: 12px; border-radius: 50%;
-  background: #d9fff8;
-  box-shadow: 0 0 0 5px rgba(217, 255, 248, 0.35);
+  background: #bfe4ff;
+  box-shadow: 0 0 0 5px rgba(191, 228, 255, 0.28);
 }
 .hero h1 { font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
 .subtitle {
   margin-top: 8px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.82);
   position: relative; z-index: 1;
 }
 
@@ -123,7 +149,7 @@ body {
   font-weight: 700;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
 }
 .cd-label {
   font-size: 12px;
@@ -139,45 +165,64 @@ body {
 .exam-date-line {
   margin-top: 14px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.88);
 }
 .exam-date-line span { font-weight: 600; }
 
-/* ===================== 通用卡片 ===================== */
+/* ===================== 通用玻璃卡片 ===================== */
 .card {
-  background: var(--card);
+  background: var(--glass-bg);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(230, 238, 240, 0.9);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
 
+/* 玻璃药丸按钮：同一套边缘光与玻璃体 */
 .ghost-btn {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.16);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
   padding: 8px 14px;
   font-size: 13px;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
-  backdrop-filter: blur(4px);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 rgba(255, 255, 255, 0.20),
+    inset -1px 0 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
-.ghost-btn:hover { background: rgba(255, 255, 255, 0.3); }
+.ghost-btn:hover { background: rgba(255, 255, 255, 0.26); }
 .ghost-btn:active { transform: scale(0.96); }
 
 .primary-btn {
-  background: linear-gradient(135deg, #4ecdc4, #3fb6a8);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.18));
   color: #fff;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 999px;
   padding: 10px 22px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.2s;
-  box-shadow: 0 8px 18px -8px rgba(47, 157, 144, 0.8);
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset -1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.09),
+    0 12px 30px rgba(18, 24, 46, 0.18);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
-.primary-btn:hover { transform: translateY(-1px); }
+.primary-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.24));
+}
 .primary-btn:active { transform: scale(0.97); }
 
 .muted { color: var(--ink-faint); font-size: 13px; font-weight: 400; }
@@ -200,13 +245,13 @@ body {
 .streak-fire {
   grid-row: 1 / span 2;
   font-size: 44px;
-  filter: drop-shadow(0 6px 10px rgba(255, 140, 60, 0.35));
+  filter: drop-shadow(0 6px 10px rgba(255, 140, 60, 0.45));
 }
 .streak-main { display: flex; align-items: baseline; gap: 8px; }
 .streak-number {
   font-size: 34px;
   font-weight: 800;
-  color: var(--primary-deep);
+  color: #bfe4ff;
   font-variant-numeric: tabular-nums;
 }
 .streak-unit { font-size: 15px; font-weight: 600; color: var(--ink-soft); margin-left: 2px; }
@@ -232,7 +277,7 @@ body {
 .today-sub { font-size: 12px; color: var(--ink-faint); }
 .today-bar {
   margin-top: 12px; height: 8px; border-radius: 999px;
-  background: #eef4f5; overflow: hidden;
+  background: rgba(255, 255, 255, 0.25); overflow: hidden;
 }
 .today-bar-fill {
   height: 100%; width: 0;
@@ -249,17 +294,19 @@ body {
 }
 .section-head h2 { font-size: 17px; font-weight: 700; color: var(--ink); }
 
-/* ===================== 今日打卡科目卡 ===================== */
+/* ===================== 今日打卡科目卡（玻璃） ===================== */
 .subject-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
 }
 .subject-card {
-  background: var(--card);
+  background: var(--glass-bg);
   border-radius: var(--radius);
-  border: 1.5px solid var(--line);
-  box-shadow: var(--shadow-sm);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   padding: 18px 14px 16px;
   cursor: pointer;
   text-align: center;
@@ -268,14 +315,20 @@ body {
   user-select: none;
   overflow: hidden;
 }
-.subject-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.subject-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-shadow), 0 18px 40px rgba(10, 30, 70, 0.30);
+}
 .subject-card:active { transform: scale(0.98); }
 .subject-icon {
   width: 46px; height: 46px; margin: 0 auto 10px;
   border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   font-size: 24px;
-  background: var(--subject-soft);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 4px 12px -6px var(--subject-color);
   transition: transform 0.2s;
 }
 .subject-name { font-size: 15px; font-weight: 700; color: var(--ink); }
@@ -286,25 +339,27 @@ body {
   border-radius: 999px;
   display: flex; align-items: center; justify-content: center;
   font-size: 12.5px; font-weight: 600;
-  color: var(--ink-soft);
-  background: #f1f5f6;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   transition: background 0.2s, color 0.2s;
   gap: 6px;
 }
 
-/* 打卡完成态 */
+/* 打卡完成态：保持勾选语义，仅在深色玻璃上适配 */
 .subject-card.checked {
   border-color: var(--subject-color);
-  background: var(--subject-soft);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.16));
 }
 .subject-card.checked .subject-icon {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.9);
   transform: scale(1.06) rotate(-4deg);
   box-shadow: 0 6px 14px -6px var(--subject-color);
 }
 .subject-card.checked .subject-check {
   background: var(--subject-color);
   color: #fff;
+  border-color: var(--subject-color);
 }
 .subject-card.checked .subject-check::before {
   content: "✓";
@@ -316,7 +371,7 @@ body {
   top: 0; left: 0; right: 0; bottom: 0;
   border-radius: inherit;
   box-shadow: inset 0 0 0 2px var(--subject-color);
-  opacity: 0.15;
+  opacity: 0.18;
   pointer-events: none;
 }
 /* 打卡瞬间的弹跳 */
@@ -344,27 +399,30 @@ body {
   line-height: 1.25;
 }
 .wm-day .wm-date { display: block; font-size: 10px; color: var(--ink-faint); }
-.wm-day.today { color: var(--primary-deep); font-weight: 700; }
+.wm-day.today { color: #bfe4ff; font-weight: 700; }
 .wm-row-label {
   font-size: 13px; font-weight: 600;
   display: flex; align-items: center; gap: 6px;
   white-space: nowrap;
+  color: var(--ink);
 }
 .wm-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .wm-cell {
   height: 30px;
   border-radius: 9px;
-  background: #f1f5f6;
-  border: 1px solid #edf2f3;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   transition: transform 0.15s;
 }
-.wm-cell.today-col { border-color: #cfe9e5; }
+.wm-cell.today-col { border-color: rgba(255, 255, 255, 0.42); }
 .wm-cell.done {
   background: var(--cell-color);
   border-color: var(--cell-color);
   box-shadow: 0 4px 10px -5px var(--cell-color);
 }
-.wm-cell.future { background: repeating-linear-gradient(-45deg, #f6f9fa, #f6f9fa 5px, #eef4f5 5px, #eef4f5 10px); }
+.wm-cell.future {
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06) 5px, rgba(255, 255, 255, 0.02) 5px, rgba(255, 255, 255, 0.02) 10px);
+}
 
 .week-progress {
   margin-top: 18px;
@@ -379,7 +437,7 @@ body {
 }
 .wp-name { display: flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 600; }
 .wp-count { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.wp-bar { height: 7px; border-radius: 999px; background: #eef4f5; overflow: hidden; }
+.wp-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
 .wp-bar-fill {
   height: 100%; border-radius: 999px; width: 0;
   transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -404,14 +462,15 @@ body {
   width: 26px; height: 26px; border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
   font-size: 12px; color: #fff;
-  background: #eef4f5;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   transition: background 0.2s;
 }
-.hist-dot.done { background: var(--dot-color); }
+.hist-dot.done { background: var(--dot-color); border-color: var(--dot-color); }
 .hist-dot .hist-emoji { font-size: 13px; }
 .hist-empty { font-size: 12px; color: var(--ink-faint); }
 .hist-count { font-size: 12px; color: var(--ink-soft); min-width: 36px; text-align: right; }
-.hist-row.today-row { background: #f5fbfa; border-radius: 10px; }
+.hist-row.today-row { background: rgba(255, 255, 255, 0.10); border-radius: 10px; }
 
 /* ===================== 页脚 ===================== */
 .footer {
@@ -424,8 +483,9 @@ body {
 /* ===================== 弹窗 ===================== */
 .modal-mask {
   position: fixed; inset: 0;
-  background: rgba(30, 50, 55, 0.42);
-  backdrop-filter: blur(3px);
+  background: rgba(6, 18, 40, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex; align-items: center; justify-content: center;
   z-index: 100;
   padding: 20px;
@@ -434,40 +494,55 @@ body {
 .modal-mask[hidden] { display: none; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .modal-card {
-  background: #fff;
-  border-radius: 20px;
+  background: var(--glass-bg);
+  border-radius: var(--radius);
+  border: var(--glass-border);
   padding: 24px 24px 20px;
   width: 100%;
   max-width: 360px;
-  box-shadow: 0 24px 60px -20px rgba(20, 60, 60, 0.5);
+  color: var(--ink);
+  box-shadow: var(--glass-shadow), 0 24px 60px -20px rgba(4, 14, 34, 0.6);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   animation: slideup 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes slideup {
   from { transform: translateY(16px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
-.modal-card h3 { font-size: 17px; margin-bottom: 6px; }
+.modal-card h3 { font-size: 17px; margin-bottom: 6px; color: var(--ink); }
 .modal-tip { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 16px; }
 .date-input {
   width: 100%;
   padding: 12px 14px;
-  border: 1.5px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 12px;
   font-size: 15px;
-  color: var(--ink);
-  background: var(--bg-2);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background 0.2s;
   font-family: inherit;
+  color-scheme: dark;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
-.date-input:focus { border-color: var(--primary); }
+.date-input:focus { border-color: rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.16); }
+/* 深色上让原生日历图标可见 */
+.date-input::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.6);
+  opacity: 0.85;
+  cursor: pointer;
+}
 .modal-actions {
   display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;
 }
 .modal-actions .ghost-btn {
-  background: #f1f5f6; color: var(--ink-soft); border-color: transparent;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-soft);
+  border-color: rgba(255, 255, 255, 0.22);
 }
-.modal-actions .ghost-btn:hover { background: #e8eef0; }
+.modal-actions .ghost-btn:hover { background: rgba(255, 255, 255, 0.24); }
 
 /* ===================== 响应式 ===================== */
 @media (max-width: 760px) {
