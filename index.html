@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="11408 复习打卡 —— 考研数学一、英语一、政治、408 每日复习打卡与进度记录" />
+  <title>11408 复习打卡</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== 顶部：标题 + 考试倒计时 ===== -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>11408 复习打卡</h1>
+        </div>
+        <button id="settingsBtn" class="ghost-btn" type="button" title="设置目标考试日期">
+          ⚙ 设置考试日期
+        </button>
+      </div>
+      <p class="subtitle">数学一 · 英语一 · 政治 · 408 &nbsp;|&nbsp; 坚持每一天，稳稳上岸</p>
+
+      <div class="countdown-box">
+        <div class="countdown-caption">距离目标考试日还有</div>
+        <div class="countdown" id="countdown">
+          <div class="cd-unit"><span class="cd-num" id="cdDays">0</span><span class="cd-label">天</span></div>
+          <div class="cd-colon">:</div>
+          <div class="cd-unit"><span class="cd-num" id="cdHours">00</span><span class="cd-label">时</span></div>
+          <div class="cd-colon">:</div>
+          <div class="cd-unit"><span class="cd-num" id="cdMins">00</span><span class="cd-label">分</span></div>
+          <div class="cd-colon">:</div>
+          <div class="cd-unit"><span class="cd-num" id="cdSecs">00</span><span class="cd-label">秒</span></div>
+        </div>
+        <div class="exam-date-line">
+          目标考试日：<span id="examDateLabel">--</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== 连续打卡 + 今日概览 ===== -->
+    <section class="stats-row">
+      <div class="card streak-card">
+        <div class="streak-fire">🔥</div>
+        <div class="streak-main">
+          <div class="streak-number"><span id="streakNum">0</span><span class="streak-unit">天</span></div>
+          <div class="streak-label">连续打卡</div>
+        </div>
+        <div class="streak-hint" id="streakHint">开始你的第一天打卡吧</div>
+      </div>
+
+      <div class="card today-card">
+        <div class="today-head">
+          <span class="today-title">今日进度</span>
+          <span class="today-date" id="todayDate">--</span>
+        </div>
+        <div class="today-ring-wrap">
+          <div class="today-count"><span id="todayDone">0</span><span class="today-total">/ 4</span></div>
+          <div class="today-sub">已完成科目</div>
+        </div>
+        <div class="today-bar"><div class="today-bar-fill" id="todayBarFill"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== 今日打卡：四科 ===== -->
+    <section class="section">
+      <div class="section-head">
+        <h2>今日打卡</h2>
+        <span class="muted" id="todayHint">点击卡片完成 / 取消今日打卡</span>
+      </div>
+      <div class="subject-grid" id="subjectGrid"><!-- JS 渲染 --></div>
+    </section>
+
+    <!-- ===== 本周进度概览 ===== -->
+    <section class="section">
+      <div class="section-head">
+        <h2>本周进度概览</h2>
+        <span class="muted" id="weekLabel">--</span>
+      </div>
+      <div class="card week-card">
+        <div class="week-matrix-wrap">
+          <div class="week-matrix" id="weekMatrix"><!-- JS 渲染 --></div>
+        </div>
+        <div class="week-progress" id="weekProgress"><!-- JS 渲染 --></div>
+      </div>
+    </section>
+
+    <!-- ===== 最近打卡记录 ===== -->
+    <section class="section">
+      <div class="section-head">
+        <h2>最近打卡记录</h2>
+        <span class="muted">最近 14 天</span>
+      </div>
+      <div class="card history-card">
+        <div class="history" id="history"><!-- JS 渲染 --></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>11408 复习打卡 · 数据保存在本机浏览器（localStorage），换设备/清缓存会丢失</p>
+    </footer>
+  </div>
+
+  <!-- ===== 设置考试日期弹窗 ===== -->
+  <div class="modal-mask" id="settingsModal" hidden>
+    <div class="modal-card">
+      <h3>设置目标考试日期</h3>
+      <p class="modal-tip">选择你的考试日期，倒计时会立即更新并自动保存。</p>
+      <input type="date" id="examDateInput" class="date-input" />
+      <div class="modal-actions">
+        <button class="ghost-btn" id="cancelSettings" type="button">取消</button>
+        <button class="primary-btn" id="saveSettings" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
