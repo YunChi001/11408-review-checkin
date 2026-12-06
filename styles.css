@@ -38,17 +38,31 @@ body {
     "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--ink);
   color-scheme: dark;
-  /* 极光雪原实拍图（wallpaper-aurora.webp）全屏固定铺满；
-     玻璃卡片浮于其上，光源仍统一来自顶部。 */
+  /* 壁纸改走 body::before 独立固定层（见下）：background-attachment: fixed
+     在移动端滑动时会随地址栏伸缩反复重绘，壁纸一抽一抽，已弃用。 */
   background-color: #0a2450;
-  background-image: url("wallpaper-aurora.webp"); background-position: center;
-    
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: cover;
   min-height: 100vh;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+/* 极光雪原壁纸层：position:fixed 独立成层，高度按最大视口（100lvh）锁定，
+   滑动时不随地址栏伸缩重排，壁纸保持静止不抖。 */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  background-image: url("wallpaper-aurora.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  z-index: -1;
+  transform: translateZ(0);
+  pointer-events: none;
 }
 
 .app {
