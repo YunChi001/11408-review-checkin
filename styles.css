@@ -28,7 +28,7 @@
   --c-cs408: #34c3b5;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; } /* 折射层（80%）：SVG 滤镜只作用于玻璃体 ::after 层，不碰内容层；滤镜定义见 index.html 内联 SVG #glass-refraction（feTurbulence + feDisplacementMap，scale 4）。 .hero 的 ::before/::after 已作光斑，折射层不重复加在其上。 */ .card, .modal-card { position: relative; } .card::after, .subject-card::after, .modal-card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass-bg); filter: url(#glass-refraction); pointer-events: none; }
+* { box-sizing: border-box; margin: 0; padding: 0; } /* 折射层（80%）：SVG 滤镜只作用于玻璃体 ::after 层，不碰内容层；滤镜定义见 index.html 内联 SVG #glass-refraction（feTurbulence + feDisplacementMap，scale 4）。 小科目卡 ::after 不挂滤镜（滑动时逐卡重算滤镜太贵、会掉帧，2026-12-06 减负）。 */ .card, .modal-card { position: relative; } .card::after, .subject-card::after, .modal-card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass-bg); pointer-events: none; } .card::after, .modal-card::after { filter: url(#glass-refraction); }
 
 html { -webkit-text-size-adjust: 100%; }
 
@@ -83,22 +83,6 @@ body::before {
   -webkit-backdrop-filter: var(--glass-blur);
   position: relative;
   overflow: hidden;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 260px; height: 260px;
-  right: -70px; top: -110px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 50%;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 160px; height: 160px;
-  right: 60px; bottom: -110px;
-  background: rgba(255, 255, 255, 0.07);
-  border-radius: 50%;
 }
 .hero-top {
   display: flex;
